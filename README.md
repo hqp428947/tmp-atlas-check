@@ -2,7 +2,7 @@
 
 Find missing characters **in the static TextMeshPro font assets you built**. Drop a localization table and the relevant font assets into a local browser tab. See which key and language need a fix, then export a character list for your next atlas build.
 
-**[Download the standalone HTML](https://github.com/hqp428947/tmp-atlas-check/releases/latest/download/TMP-Atlas-Check.html)** · [中文说明](README.zh.md) · [Report a problem](https://github.com/hqp428947/tmp-atlas-check/issues/new/choose)
+**[Try the sample in your browser](https://hqp428947.github.io/tmp-atlas-check/)** · **[Download the standalone HTML](https://github.com/hqp428947/tmp-atlas-check/releases/latest/download/TMP-Atlas-Check.html)** · [中文说明](README.zh.md) · [Report a problem](https://github.com/hqp428947/tmp-atlas-check/issues/new/choose)
 
 Open the downloaded file in a modern desktop browser. No installation, sign-in or network connection required. The sample starts with four missing characters across Chinese and Japanese strings.
 
@@ -27,7 +27,7 @@ The tool matches serialized Unicode entries to nonzero glyph indices in the glyp
 
 No dynamic fonts, automatic fallback resolution, texture inspection, shaping, style transformations, complex markup parsing or in-game layout simulation. Tabs, line breaks, selected zero-width controls and variation selectors are skipped. Normal spaces count. A clean scan cannot guarantee correct rendering. Blank cells are counted separately.
 
-The page makes no network calls. Reports can contain confidential keys and characters. Keep them private. Use invented strings in public issues.
+Opening the hosted demo requests the page from GitHub Pages. The checker itself makes no network calls. For confidential work, download and inspect the standalone file first. Reports can contain confidential keys and characters. Keep them private. Use invented strings in public issues.
 
 ## Help shape the next release
 

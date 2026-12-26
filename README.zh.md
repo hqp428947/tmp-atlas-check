@@ -1,6 +1,6 @@
 # TMP Atlas Check 静态字库缺字检查
 
-[下载单文件工具](https://github.com/hqp428947/tmp-atlas-check/releases/latest/download/TMP-Atlas-Check.html)，用现代桌面浏览器打开。页面不联网，游戏文案和字库留在本机。首次打开显示演示数据，右上角可切换语言。
+[在线体验示例](https://hqp428947.github.io/tmp-atlas-check/) · [下载单文件工具](https://github.com/hqp428947/tmp-atlas-check/releases/latest/download/TMP-Atlas-Check.html)，用现代桌面浏览器打开。在线版由 GitHub Pages 提供页面，检查过程不联网，游戏文案和字库留在本机。首次打开显示演示数据，右上角可切换语言。
 
 1. 选择 UTF-8 CSV 或 TSV。第一列为唯一键，其他列名不能重复。取消勾选 ID、备注和使用其他字体的语言。
 2. 选择文本序列化的 TMP 静态字体 .asset。按实际配置同时选中回退字体。第一个文件视为主字体，缺字按并集合计。不同字体组合分开检查。
