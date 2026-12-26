@@ -1,0 +1,9 @@
+TMP Atlas Check — free browser edition 0.1.0
+
+You may download, run and make internal copies of this browser edition
+for personal and commercial projects at no charge. You may modify it
+for your own internal use. You may use exported reports and character
+lists in your projects. No rights to any third-party fonts are granted.
+Redistribution and resale of this tool are not included in this permission,
+except as allowed by the hosting platform's terms or applicable law.
+Provided as is, without warranties to the extent permitted by law.

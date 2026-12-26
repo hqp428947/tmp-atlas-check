@@ -1,0 +1,151 @@
+%YAML 1.1
+# Synthetic parser fixture, not importable into Unity
+--- !u!114 &1
+MonoBehaviour:
+  m_AtlasPopulationMode: 0
+  m_GlyphTable:
+  - m_Index: 1
+  - m_Index: 2
+  - m_Index: 3
+  - m_Index: 4
+  - m_Index: 5
+  - m_Index: 6
+  - m_Index: 7
+  - m_Index: 8
+  - m_Index: 9
+  - m_Index: 10
+  - m_Index: 11
+  - m_Index: 12
+  - m_Index: 13
+  - m_Index: 14
+  - m_Index: 15
+  - m_Index: 16
+  - m_Index: 17
+  - m_Index: 18
+  - m_Index: 19
+  - m_Index: 20
+  - m_Index: 21
+  - m_Index: 22
+  - m_Index: 23
+  - m_Index: 24
+  - m_Index: 25
+  - m_Index: 26
+  - m_Index: 27
+  - m_Index: 28
+  - m_Index: 29
+  - m_Index: 30
+  - m_Index: 31
+  - m_Index: 32
+  - m_Index: 33
+  - m_Index: 34
+  - m_Index: 35
+  - m_Index: 36
+  m_CharacterTable:
+  - m_ElementType: 1
+    m_Unicode: 80
+    m_GlyphIndex: 1
+  - m_ElementType: 1
+    m_Unicode: 108
+    m_GlyphIndex: 2
+  - m_ElementType: 1
+    m_Unicode: 97
+    m_GlyphIndex: 3
+  - m_ElementType: 1
+    m_Unicode: 121
+    m_GlyphIndex: 4
+  - m_ElementType: 1
+    m_Unicode: 24320
+    m_GlyphIndex: 5
+  - m_ElementType: 1
+    m_Unicode: 22987
+    m_GlyphIndex: 6
+  - m_ElementType: 1
+    m_Unicode: 12473
+    m_GlyphIndex: 7
+  - m_ElementType: 1
+    m_Unicode: 12479
+    m_GlyphIndex: 8
+  - m_ElementType: 1
+    m_Unicode: 12540
+    m_GlyphIndex: 9
+  - m_ElementType: 1
+    m_Unicode: 12488
+    m_GlyphIndex: 10
+  - m_ElementType: 1
+    m_Unicode: 83
+    m_GlyphIndex: 11
+  - m_ElementType: 1
+    m_Unicode: 118
+    m_GlyphIndex: 12
+  - m_ElementType: 1
+    m_Unicode: 101
+    m_GlyphIndex: 13
+  - m_ElementType: 1
+    m_Unicode: 20445
+    m_GlyphIndex: 14
+  - m_ElementType: 1
+    m_Unicode: 23384
+    m_GlyphIndex: 15
+  - m_ElementType: 1
+    m_Unicode: 116
+    m_GlyphIndex: 16
+  - m_ElementType: 1
+    m_Unicode: 114
+    m_GlyphIndex: 17
+  - m_ElementType: 1
+    m_Unicode: 26143
+    m_GlyphIndex: 18
+  - m_ElementType: 1
+    m_Unicode: 36784
+    m_GlyphIndex: 19
+  - m_ElementType: 1
+    m_Unicode: 72
+    m_GlyphIndex: 20
+  - m_ElementType: 1
+    m_Unicode: 111
+    m_GlyphIndex: 21
+  - m_ElementType: 1
+    m_Unicode: 32
+    m_GlyphIndex: 22
+  - m_ElementType: 1
+    m_Unicode: 20320
+    m_GlyphIndex: 23
+  - m_ElementType: 1
+    m_Unicode: 22909
+    m_GlyphIndex: 24
+  - m_ElementType: 1
+    m_Unicode: 21191
+    m_GlyphIndex: 25
+  - m_ElementType: 1
+    m_Unicode: 32773
+    m_GlyphIndex: 26
+  - m_ElementType: 1
+    m_Unicode: 66
+    m_GlyphIndex: 27
+  - m_ElementType: 1
+    m_Unicode: 117
+    m_GlyphIndex: 28
+  - m_ElementType: 1
+    m_Unicode: 36141
+    m_GlyphIndex: 29
+  - m_ElementType: 1
+    m_Unicode: 20080
+    m_GlyphIndex: 30
+  - m_ElementType: 1
+    m_Unicode: 36092
+    m_GlyphIndex: 31
+  - m_ElementType: 1
+    m_Unicode: 20837
+    m_GlyphIndex: 32
+  - m_ElementType: 1
+    m_Unicode: 77
+    m_GlyphIndex: 33
+  - m_ElementType: 1
+    m_Unicode: 110
+    m_GlyphIndex: 34
+  - m_ElementType: 1
+    m_Unicode: 26376
+    m_GlyphIndex: 35
+  - m_ElementType: 1
+    m_Unicode: 20809
+    m_GlyphIndex: 36
