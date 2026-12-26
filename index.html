@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMP Atlas Check · TMP missing character checker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1ed;color:#182c27;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1110px,92%);margin:auto}
+header,nav,.line,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.line{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid #cbd4ce}
+strong{font-size:20px;letter-spacing:-.7px}strong:before{content:'田';background:#173e32;color:#bcfa7b;font:bold 22px monospace;padding:5px;border-radius:7px;margin-right:10px}
+button,.file{border:1px solid #c2cfc5;background:white;color:#194836;cursor:pointer;border-radius:9px;padding:10px 16px;font:600 14px/1.5 system-ui}
+button:hover,.file:hover{border-color:#347554;background:#f3ffe7}button:disabled{opacity:.45;cursor:default}button:focus-visible,.file:focus-within{outline:3px solid #4781ea}
+.hero{padding:42px 0 30px}h1,h2,p{margin:0}h1{font-size:clamp(34px,4.4vw,58px);line-height:1.14;letter-spacing:-.045em;margin:10px 0 15px}h2{font-size:20px;letter-spacing:-.4px}p,footer,small{color:#51675e}small,footer{font-size:14px}.eyebrow,code,.num{font:600 13px ui-monospace,monospace;letter-spacing:.06em}.eyebrow{color:#36654d}
+.grid{display:grid;grid-template-columns:minmax(300px,35%) minmax(0,1fr);gap:20px;align-items:start}
+section{background:white;border:1px solid #d6dfd8;border-radius:18px;padding:24px;min-width:0}section>h2{margin-bottom:18px}
+.file{display:block;background:#f8faf7;border-style:dashed;padding:14px;margin:12px 0;position:relative;overflow-wrap:anywhere}
+.file small{display:block;font-weight:400;margin-top:4px}.file input{position:absolute;width:1px;height:1px;opacity:0}
+#cols{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}#cols label{background:#eef4ec;border-radius:6px;padding:4px 9px;overflow-wrap:anywhere}
+input{accent-color:#23583c}label{font-size:14px}.go{display:block;width:100%;background:#193f32;color:white;margin-top:20px;padding:14px}.go:hover{background:#266348}
+#status{color:#aa351e;margin-top:10px;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#163b30;color:white;padding:20px;border-radius:12px;margin:18px 0}.num{display:block;font-size:30px;letter-spacing:-1px;color:#c3fd80;margin-bottom:4px}.stats span{font-size:14px}
+#tiles{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.tile{text-align:center;background:#ffefe6;color:#993a1b;border-radius:10px;padding:8px 14px;font-size:26px}.tile code{display:block;font-size:12px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}td,th{text-align:left;padding:10px 4px;border-bottom:1px solid #e3eae2;overflow-wrap:anywhere}th{font-weight:500;color:#53655d}th:first-child{width:40%}td:first-child{font:14px monospace}
+#exports{margin-top:18px}#hint{font-size:14px;margin-top:10px;overflow-wrap:anywhere}details{margin:20px 0;padding:15px 0;border-block:1px solid #cbd4ce}summary{cursor:pointer;font-weight:600}details p{max-width:900px;margin:10px 0}footer{padding:0 0 28px}.badge{border-radius:20px;background:#e6f3d9;padding:4px 10px;font-size:14px}
+@media(max-width:760px){.grid{display:flex;flex-direction:column}.grid section{width:100%;padding:18px}.hero{padding:24px 0}.stats{padding:14px}.stats span{font-size:13px}nav{gap:6px}button{padding:8px 10px}.num{font-size:24px}.tile{padding:7px 9px}header{padding:16px 0}strong{font-size:16px}}
+</style></head>
+<body><header><strong>TMP Atlas Check</strong><nav><button id="sample" data-t="Load sample|载入示例"></button><button id="lang">中文</button></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">TEXTMESHPRO / STATIC ATLAS</div>
+<h1 data-t="Catch missing glyphs before release.|发版前查出缺字。"></h1>
+<p data-t="Check your translations against built TMP font assets. Files stay in this browser.|用生成好的 TMP 静态字体资源核对翻译表。文件仅在本机浏览器中处理。"></p></div>
+<div class="grid">
+<section><div class="line"><h2 data-t="Inputs|检查文件"></h2><button id="clear" data-t="Clear|清空"></button></div>
+<label class="file"><span data-t="Choose translation table|选择翻译表"></span><small id="csvname"></small><input id="table" type="file" accept=".csv,.tsv"></label>
+<label class="file"><span data-t="Choose static fonts|选择静态字库"></span><small id="fontname"></small><input id="fonts" type="file" accept=".asset" multiple></label>
+<small data-t="Text columns · first column is the key|文案列 · 第一列固定为键名"></small><div id="cols"></div>
+<label><input id="strip" type="checkbox" checked> <span data-t="Skip common tags and {variables}|忽略常用标签和 {变量}"></span></label>
+<button class="go" id="run" data-t="Check coverage|检查字库覆盖"></button>
+<p role="alert" id="status"></p></section>
+<section id="result" aria-live="polite"><div class="line"><h2 data-t="Coverage report|覆盖报告"></h2><span class="badge" id="mode"></span></div>
+<div class="stats"><div><b class="num" id="cells"></b><span data-t="Cells checked|检查单元格"></span></div><div><b class="num" id="count"></b><span data-t="Missing glyphs|缺失字符"></span></div><div><b class="num" id="affected"></b><span data-t="Cells affected|受影响单元格"></span></div></div>
+<div id="tiles"></div><table><thead><tr><th>Key</th><th data-t="Locale|语言"></th><th data-t="Missing|缺字"></th></tr></thead><tbody id="issues"></tbody></table>
+<p id="hint"></p><nav id="exports"><button id="save" data-t="Report CSV|报告 CSV"></button><button id="missing" data-t="Missing TXT|缺字 TXT"></button><button id="all" data-t="All used TXT|全部用字 TXT"></button></nav>
+</section></div>
+<details><summary data-t="How to check and rebuild a font|检查说明与补字方法"></summary>
+<p data-t="Use UTF-8 CSV or TSV with a unique key in column one. Deselect IDs, notes and metadata. Select one static YAML .asset plus any fallbacks actually configured for that UI. The first file listed is the primary. Repeat for each font chain.|使用 UTF-8 CSV 或 TSV，首列为唯一键。取消勾选 ID、注释等非文案列。选择一个 YAML 格式的静态字体 .asset 及该界面实际配置的回退字体，列表首个文件视为主字体。各字库组合分别检查。"></p>
+<p data-t="Merge the missing characters into your existing source list. Keep all old characters and runtime values. Rebuild in Font Asset Creator with Characters from File, then recheck the generated asset and test in-game.|将缺字合并进原有字符清单，保留旧字和运行时变量用字。在 Font Asset Creator 选择 Characters from File 重建，再复查生成资源并进游戏验证。"></p>
+<p data-t="This checks serialized character and glyph indices only. No dynamic fonts, runtime fallback discovery, texture validation, shaping or layout checks. Common markup filtering is approximate. Disable it to inspect literal text. Blank cells are counted separately. Preview shows 80 rows and 40 glyphs. Exports include all findings.|仅核对序列化字符和字形索引。不支持动态字体，不自动解析回退关系，不检查纹理、复杂文字塑形或排版。标签过滤为近似处理，可关闭以检查原文。空单元格单独计数。预览最多 80 行和 40 个字，导出包含全部结果。"></p>
+</details></main>
+<footer><span>TMP Atlas Check 0.1.0</span><span data-t="Independent tool · No affiliation with Unity|独立开发工具，与 Unity 无隶属关系"></span></footer>
+<script>
+function atlas(raw) {
+  const docs = raw.replace(/^\uFEFF/,'').replace(/\r/g,'').split(/^--- !u!/m)
+    .filter(x=>/^  m_CharacterTable:/m.test(x) && /^  m_GlyphTable:/m.test(x))
+  if(docs.length!==1) throw Error('Expected one text TMP Font Asset / 需要单个文本格式 TMP 字体资源')
+  const doc=docs[0]
+  if(!/^  m_AtlasPopulationMode: 0 *$/m.test(doc)) throw Error('Only static TMP atlases supported / 仅支持静态字库')
+  function table(name) {
+    const tail=doc.split('  m_'+name+'Table:\n')[1]
+    if(!tail) throw Error('Empty or unsupported table / 字库表为空或格式不支持')
+    const end=tail.search(/^  [^ -]/m)
+    const rows=tail.slice(0,end<0?undefined:end).split(/^  - /m).slice(1)
+    if(!rows.length) throw Error('No table entries / 未找到字库记录')
+    return rows
+  }
+  function number(row,key) {
+    const match=row.match(new RegExp('^ *m_'+key+': ([0-9]+) *$','m'))
+    if(!match) throw Error('Invalid TMP field / 字段异常 '+key)
+    return Number(match[1])
+  }
+  const glyphs=new Set(table('Glyph').map(r=>number(r,'Index')))
+  const chars=new Set()
+  for(const r of table('Character')){
+    const cp=number(r,'Unicode'), id=number(r,'GlyphIndex')
+    if(cp>0x10ffff || (cp>=0xd800&&cp<=0xdfff)) throw Error('Invalid Unicode / 非法码点')
+    if(id && glyphs.has(id)) chars.add(String.fromCodePoint(cp))
+  }
+  if(!chars.size) throw Error('No usable characters / 无有效字符')
+  return chars
+}
+function csv(raw) {
+  const s=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+  if(/[\u0000\ufffd]/.test(s)) throw Error('Use UTF-8 / 请使用 UTF-8')
+  const sep=s.split('\n',1)[0].includes('\t')?'\t':','
+  const rows=[]
+  let row=[],field='',quoted=false,closed=false
+  for(let i=0;i<=s.length;i++){
+    const c=s[i]??'\n'
+    if(quoted){
+      if(c!=='"') field+=c
+      else if(s[i+1]==='"'){field+='"';i++}
+      else {quoted=false;closed=true}
+    } else if(c===sep||c==='\n'){
+      row.push(field);field='';closed=false
+      if(c==='\n'){
+        if(row.length>1||row[0].trim()) rows.push(row)
+        row=[]
+      }
+    } else if(closed || (c==='"'&&field)) throw Error('Malformed quotes / 引号格式错误')
+    else if(c==='"') quoted=true
+    else field+=c
+  }
+  if(quoted) throw Error('Unclosed quote / 引号未闭合')
+  const heads=(rows.shift()||[]).map(h=>h.trim())
+  if(heads.length<2||heads.some(h=>!h)||new Set(heads).size!==heads.length||!rows.length)
+    throw Error('Need unique column names and data / 需要唯一列名和数据行')
+  const keys=new Set()
+  rows.forEach((r,i)=>{
+    r[0]=r[0].trim()
+    if(r.length!==heads.length||!r[0]||keys.has(r[0])) throw Error('Check column count or duplicate/empty key / 检查列数、重复或空键 #'+(i+2))
+    keys.add(r[0])
+  })
+  return {heads,rows}
+}
+const code=c=>'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')
+function scan(data,columns,fonts,strip=true){
+  const indices=columns.map(x=>data.heads.indexOf(x))
+  if(!fonts.length||!columns.length||indices.some(i=>i<1)||new Set(indices).size!==indices.length)
+    throw Error('Check language selection and font / 请选择有效语言列和字库')
+  const required=new Set(), fallback=new Set(), missing=new Set(), issues=[]
+  let empty=0
+  for(const row of data.rows) for(const i of indices){
+    let value=row[i]
+    if(!value.trim()){empty++;continue}
+    if(strip) value=value.replace(/<\/?(?:b|i|u|s|color|size|alpha|sprite|br|link|mark|voffset|cspace|align|indent|line-height|space|nobr|sub|sup|style|material|font|rotate|width|margin|pos|smallcaps|uppercase|lowercase|allcaps)(?:[ =][^<>]*)?>|<#[\da-f]{6,8}>/gi,'').replace(/\{[\w.]+(?::[^{}]*)?\}/g,'').replace(/\\[nrt]/g,'')
+    const absent=new Set()
+    for(const ch of value){
+      if(/[\r\n\t\u200b-\u200f\ufeff\ufe00-\ufe0f]/u.test(ch)) continue
+      required.add(ch)
+      if(fonts[0].has(ch)) continue
+      if(fonts.some(f=>f.has(ch))) fallback.add(ch)
+      else {missing.add(ch);absent.add(ch)}
+    }
+    if(absent.size) issues.push({key:row[0],locale:data.heads[i],chars:[...absent].join('')})
+  }
+  if(!required.size) throw Error('No display text / 所选列没有可检查文字')
+  return {cells:data.rows.length*indices.length,empty,required:[...required].join(''),fallback:[...fallback].join(''),missing:[...missing].join(''),issues}
+}
+function report(issues){
+  const safe=v=>'"'+(/^[\s\uFEFF]*[=+@\-＝＋＠－]|^[\t\r\n]/u.test(v)?"'":"")+v.replaceAll('"','""')+'"'
+  return '\ufeffkey,locale,missing,codepoints\r\n'+issues.map(x=>[x.key,x.locale,x.chars,[...x.chars].map(code).join(' ')].map(safe).join(',')).join('\r\n')
+}
+
+const sampleCsv="key,en,zh-Hans,ja\nmenu.play,Play,开始,スタート\nmenu.save,Save,保存,保存\nloot.star,Star,星辰,星\nquest.hero,Hello {name},你好 {name},勇者\nshop.buy,Buy,购买,購入\nquest.moon,Moon,月光,月\n",sampleFont="%YAML 1.1\n# Synthetic parser fixture, not importable into Unity\n--- !u!114 &1\nMonoBehaviour:\n  m_AtlasPopulationMode: 0\n  m_GlyphTable:\n  - m_Index: 1\n  - m_Index: 2\n  - m_Index: 3\n  - m_Index: 4\n  - m_Index: 5\n  - m_Index: 6\n  - m_Index: 7\n  - m_Index: 8\n  - m_Index: 9\n  - m_Index: 10\n  - m_Index: 11\n  - m_Index: 12\n  - m_Index: 13\n  - m_Index: 14\n  - m_Index: 15\n  - m_Index: 16\n  - m_Index: 17\n  - m_Index: 18\n  - m_Index: 19\n  - m_Index: 20\n  - m_Index: 21\n  - m_Index: 22\n  - m_Index: 23\n  - m_Index: 24\n  - m_Index: 25\n  - m_Index: 26\n  - m_Index: 27\n  - m_Index: 28\n  - m_Index: 29\n  - m_Index: 30\n  - m_Index: 31\n  - m_Index: 32\n  m_CharacterTable:\n  - m_ElementType: 1\n    m_Unicode: 80\n    m_GlyphIndex: 1\n  - m_ElementType: 1\n    m_Unicode: 108\n    m_GlyphIndex: 2\n  - m_ElementType: 1\n    m_Unicode: 97\n    m_GlyphIndex: 3\n  - m_ElementType: 1\n    m_Unicode: 121\n    m_GlyphIndex: 4\n  - m_ElementType: 1\n    m_Unicode: 24320\n    m_GlyphIndex: 5\n  - m_ElementType: 1\n    m_Unicode: 22987\n    m_GlyphIndex: 6\n  - m_ElementType: 1\n    m_Unicode: 12473\n    m_GlyphIndex: 7\n  - m_ElementType: 1\n    m_Unicode: 12479\n    m_GlyphIndex: 8\n  - m_ElementType: 1\n    m_Unicode: 12540\n    m_GlyphIndex: 9\n  - m_ElementType: 1\n    m_Unicode: 12488\n    m_GlyphIndex: 10\n  - m_ElementType: 1\n    m_Unicode: 83\n    m_GlyphIndex: 11\n  - m_ElementType: 1\n    m_Unicode: 118\n    m_GlyphIndex: 12\n  - m_ElementType: 1\n    m_Unicode: 101\n    m_GlyphIndex: 13\n  - m_ElementType: 1\n    m_Unicode: 20445\n    m_GlyphIndex: 14\n  - m_ElementType: 1\n    m_Unicode: 23384\n    m_GlyphIndex: 15\n  - m_ElementType: 1\n    m_Unicode: 116\n    m_GlyphIndex: 16\n  - m_ElementType: 1\n    m_Unicode: 114\n    m_GlyphIndex: 17\n  - m_ElementType: 1\n    m_Unicode: 26143\n    m_GlyphIndex: 18\n  - m_ElementType: 1\n    m_Unicode: 72\n    m_GlyphIndex: 19\n  - m_ElementType: 1\n    m_Unicode: 111\n    m_GlyphIndex: 20\n  - m_ElementType: 1\n    m_Unicode: 32\n    m_GlyphIndex: 21\n  - m_ElementType: 1\n    m_Unicode: 20320\n    m_GlyphIndex: 22\n  - m_ElementType: 1\n    m_Unicode: 22909\n    m_GlyphIndex: 23\n  - m_ElementType: 1\n    m_Unicode: 32773\n    m_GlyphIndex: 24\n  - m_ElementType: 1\n    m_Unicode: 66\n    m_GlyphIndex: 25\n  - m_ElementType: 1\n    m_Unicode: 117\n    m_GlyphIndex: 26\n  - m_ElementType: 1\n    m_Unicode: 20080\n    m_GlyphIndex: 27\n  - m_ElementType: 1\n    m_Unicode: 36092\n    m_GlyphIndex: 28\n  - m_ElementType: 1\n    m_Unicode: 20837\n    m_GlyphIndex: 29\n  - m_ElementType: 1\n    m_Unicode: 77\n    m_GlyphIndex: 30\n  - m_ElementType: 1\n    m_Unicode: 110\n    m_GlyphIndex: 31\n  - m_ElementType: 1\n    m_Unicode: 26376\n    m_GlyphIndex: 32\n";
+const el=id=>document.getElementById(id)
+let zh=navigator.language.startsWith('zh'), demo=false, data, fonts=[], result, epoch=0
+const t=(en,cn)=>zh?cn:en
+function node(tag,value){const n=document.createElement(tag);n.textContent=value;return n}
+function render(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(...n.dataset.t.split('|')))
+ el('lang').textContent=t('中文','English')
+ el('csvname').textContent=demo?'dialog.csv':el('table').files[0]?.name||'CSV / TSV · UTF-8'
+ el('fontname').textContent=demo?'menu.asset':[...el('fonts').files].map(f=>f.name).join(' + ')||t('.asset · select multiple for fallbacks','.asset · 可多选回退字体')
+ el('mode').textContent=demo?t('Sample','示例'):result?t('Your files','本地文件'):t('Waiting','待检查')
+ el('cells').textContent=result?.cells??'–'
+ el('count').textContent=result?[...result.missing].length:'–'
+ el('affected').textContent=result?.issues.length??'–'
+ el('tiles').replaceChildren();el('issues').replaceChildren()
+ el('exports').querySelectorAll('button').forEach(b=>b.disabled=!result)
+ el('missing').disabled=!result?.missing
+ if(!result){el('hint').textContent=t('Choose both inputs, then check coverage.','选择翻译表和字体后点击检查。');return}
+ for(const c of [...result.missing].slice(0,40)){
+   const tile=node('div',c);tile.className='tile';tile.append(node('code',code(c)));el('tiles').append(tile)
+ }
+ for(const x of result.issues.slice(0,80)){
+   const tr=node('tr','')
+   for(const v of [x.key,x.locale,x.chars]) tr.append(node('td',v.slice(0,120)))
+   el('issues').append(tr)
+ }
+ el('hint').textContent=(result.missing?'':t('No gaps found. ','未发现缺字。'))+
+ t('Unique characters ','不同字符 ')+[...result.required].length+t(' · Fallback only ',' · 依赖回退 ')+[...result.fallback].length+t(' · Blank cells ',' · 空单元格 ')+result.empty+
+ (result.issues.length>80||[...result.missing].length>40?t(' · Partial preview',' · 仅预览部分结果'):'')
+}
+function invalidate(){result=null;el('status').textContent='';render()}
+function columns(){
+ el('cols').replaceChildren()
+ for(const col of data?.heads.slice(1)||[]){
+   const label=node('label',''),box=node('input','')
+   box.type='checkbox';box.value=col;box.checked=!/^(id|notes?|comments?|context|description|备注|注释)$/i.test(col)
+   box.onchange=invalidate;label.append(box,document.createTextNode(' '+col));el('cols').append(label)
+ }
+}
+function run(){
+ invalidate()
+ try{
+ if(!data||!fonts.length) throw Error(t('Select a table and static font.','请选择翻译表和静态字库。'))
+ result=scan(data,[...el('cols').querySelectorAll(':checked')].map(n=>n.value),fonts,el('strip').checked)
+ render()
+ }catch(e){el('status').textContent=e.message}
+}
+function reset(sample){
+ epoch++;demo=sample;el('table').value=el('fonts').value='';el('strip').checked=true
+ data=sample?csv(sampleCsv):null;fonts=sample?[atlas(sampleFont)]:[];columns();invalidate();if(sample)run()
+}
+async function load(){
+ const id=++epoch
+ demo=false;data=null;fonts=[];columns();invalidate()
+ const table=el('table').files[0],files=[...el('fonts').files]
+ try{
+ if((table?.size||0)>8*1024*1024||files.reduce((n,f)=>n+f.size,0)>96*1024*1024) throw Error(t('Browser limits: table 8 MiB, font files 96 MiB total.','浏览器限制为表格 8 MiB，字库合计 96 MiB。'))
+ const d=table?csv(await table.text()):null
+ if(id!==epoch)return
+ data=d;columns()
+ const sets=[]
+ for(const file of files){
+   const raw=await file.text()
+   if(id!==epoch)return
+   sets.push(atlas(raw))
+ }
+ fonts=sets;invalidate()
+ }catch(e){if(id===epoch)el('status').textContent=e.message}
+}
+el('table').onchange=el('fonts').onchange=load
+el('strip').onchange=invalidate
+el('run').onclick=run
+el('lang').onclick=()=>{zh=!zh;render()}
+el('sample').onclick=()=>reset(true)
+el('clear').onclick=()=>reset(false)
+function save(name,value){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+el('save').onclick=()=>save('issues.csv',report(result.issues))
+el('missing').onclick=()=>save('missing.txt',result.missing)
+el('all').onclick=()=>save('required.txt',result.required)
+reset(true)
+
+</script></body></html>
