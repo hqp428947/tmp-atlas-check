@@ -16,6 +16,8 @@ Open the downloaded file in a modern desktop browser. No installation, sign-in o
 
 ## Check a project
 
+[Worked example — why a translated label shows a square and how to isolate the gap](FIX-MISSING-GLYPHS.md)
+
 * Export a UTF-8 CSV or TSV with a unique key in the first column. The other columns need unique headers. Deselect IDs, metadata and languages using a different font chain.
 * Choose the text-serialized static TMP Font Asset (.asset) and only the fallback assets configured for that UI. The first file listed is treated as primary for fallback counts. The missing set uses the union. Check each chain separately.
 * Keep **Skip common tags** on to ignore common rich text tags, simple placeholders such as `{name}` and escaped line breaks. Turn it off for literal strings. Check runtime substitutions separately.
