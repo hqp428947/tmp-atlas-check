@@ -21,7 +21,7 @@ input{accent-color:#23583c}label{font-size:14px}.go{display:block;width:100%;bac
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}td,th{text-align:left;padding:10px 4px;border-bottom:1px solid #e3eae2;overflow-wrap:anywhere}th{font-weight:500;color:#53655d}th:first-child{width:40%}td:first-child{font:14px monospace}
 #exports{margin-top:18px}#hint{font-size:14px;margin-top:10px;overflow-wrap:anywhere}details{margin:20px 0;padding:15px 0;border-block:1px solid #cbd4ce}summary{cursor:pointer;font-weight:600}details p{max-width:900px;margin:10px 0}footer{padding:0 0 28px}.badge{border-radius:20px;background:#e6f3d9;padding:4px 10px;font-size:14px}
 @media(max-width:760px){.grid{display:flex;flex-direction:column}.grid section{width:100%;padding:18px}.hero{padding:24px 0}.stats{padding:14px}.stats span{font-size:13px}nav{gap:6px}button{padding:8px 10px}.num{font-size:24px}.tile{padding:7px 9px}header{padding:16px 0}strong{font-size:16px}}
-</style></head>
+a{color:#22533d;text-underline-offset:4px}footer nav{gap:18px}</style></head>
 <body><header><strong>TMP Atlas Check</strong><nav><button id="sample" data-t="Load sample|载入示例"></button><button id="lang">中文</button></nav></header>
 <main>
 <div class="hero"><div class="eyebrow">TEXTMESHPRO / STATIC ATLAS</div>
@@ -45,7 +45,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}td,t
 <p data-t="Merge the missing characters into your existing source list. Keep all old characters and runtime values. Rebuild in Font Asset Creator with Characters from File, then recheck the generated asset and test in-game.|将缺字合并进原有字符清单，保留旧字和运行时变量用字。在 Font Asset Creator 选择 Characters from File 重建，再复查生成资源并进游戏验证。"></p>
 <p data-t="This checks serialized character and glyph indices only. No dynamic fonts, runtime fallback discovery, texture validation, shaping or layout checks. Common markup filtering is approximate. Disable it to inspect literal text. Blank cells are counted separately. Preview shows 80 rows and 40 glyphs. Exports include all findings.|仅核对序列化字符和字形索引。不支持动态字体，不自动解析回退关系，不检查纹理、复杂文字塑形或排版。标签过滤为近似处理，可关闭以检查原文。空单元格单独计数。预览最多 80 行和 40 个字，导出包含全部结果。"></p>
 </details></main>
-<footer><span>TMP Atlas Check 0.1.0</span><span data-t="Independent tool · No affiliation with Unity|独立开发工具，与 Unity 无隶属关系"></span></footer>
+<footer><nav><a target="_blank" rel="noopener noreferrer" href="https://github.com/hqp428947/tmp-atlas-check/blob/main/FIX-MISSING-GLYPHS.md" data-t="Repair guide|修复示例"></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/hqp428947/tmp-atlas-check/releases/latest/download/TMP-Atlas-Check.html" data-t="Offline HTML|下载离线版"></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/hqp428947/tmp-atlas-check/issues/new?template=workflow.md" data-t="CI feedback|反馈自动化需求"></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/hqp428947/tmp-atlas-check/issues/new/choose" data-t="Report a bug|报告问题"></a></nav><span>TMP Atlas Check 0.1.0</span><span data-t="Independent tool · No affiliation with Unity|独立开发工具，与 Unity 无隶属关系"></span></footer>
 <script>
 function atlas(raw) {
   const docs = raw.replace(/^\uFEFF/,'').replace(/\r/g,'').split(/^--- !u!/m)
